@@ -1,84 +1,54 @@
----
-title: |
-  \vspace{-2cm} CSC 110\
-  Introduction to Computer Science
-subtitle: |
-  **Homework Assignment 6**\
-  Work with Strings, Lists, and Loops
-geometry: margin=2cm 
-header-includes: |
-  \setlength{\headsep}{1cm}
-  \usepackage{color}  
-output:
-  pdf_document:
-    highlight-style: monochrome
----
+# **Homework Assignment 6**
 
-\vspace{-5\baselineskip}
 
-**Due: On the Friday of lecture 24, by 8 PM**
+**Due: On the Friday of lecture 27, by 8 PM**
 
 
 # Objective
 
-In this homework we are going to use loops, lists, and String operations to construct a table of words sorted by length and alphabetically.
+In this homework we are going to incorporate all f what we've done s far to:
 
-The theme of this homework is a **string processing with lists**.
+1) Read data from a file
+2) convert the list of strings read from the file into a dictionary
+3) sort the dictionary
+4) write the dictionary to file
 
-Example: 
-The program should ask the user for several words with sizes bwtween 1 and 8 characters long, and the moment the user enters a string of length 0 (empty word), the a sorted table of the words should be printed out.
+## Before you code: UNDERSTAND the model Tic-Tac-Toe project
 
-If the user inputs the following sequence of words:
-"all", "valid", "words", "go", "into", "the", "input", "list", "but", "repeated", "words", "are", "not", "kept", "and", "the", "printed", "list", "is", "by", "length", "and", "in", "order", ""
+The TTT model project has been changing as we learn more things.
+At this point, you will be working on the incomplete TTT-06 project,
+which includes five files:
 
-The last (empty word) causes the program to print the sorted list of lists sorted by length and alphabetically:
-
-```
-Input list: 
- ['all', 'valid', 'words', 'go', 'into', 'the', 'input', 'list', 'but', 'repeated', 
- 'words', 'are', 'not', 'kept', 'and', 'the', 'printed', 'list', 'is', 'by', 'length', 
- 'and', 'in', 'order', '']
-words of length 1: 
-    []
-words of length 2: 
-    ['by', 'go', 'in', 'is']
-words of length 3: 
-    ['all', 'and', 'are', 'but', 'not', 'the']
-words of length 4: 
-    ['into', 'kept', 'list']
-words of length 5: 
-    ['input', 'order', 'valid', 'words']
-words of length 6: 
-    ['length']
-words of length 7: 
-    ['printed']
-words of length 8: 
-    [repeated']
-The End
-```
-
-Note that empty lists are still displayed as empty.
-
+  * `ttt-06.py`, which is the start file for the whole project
+  * `engine_module.py` which controls the game logic
+  * `fileio_module.py` which has the functions that read and write data to files
+  * `display_module.py` which contains any functions that deal with input form user or printouts to the terminal.
+  * `TTT_high_scores.txt` which is the file that will be read and written to
+  * `TTT_high_scores_ORIGINAL.txt`, which is the required start point for your work. **This file should NEVER be opened or modified.**
 
 ## Before you code: A PLAN
 
-I will ask you to **plan before you code.**
-If you don't plan the idea before using the keyboard, you might get a bit lost.
-If you need any help or want to debug, the FIRST THING I will ask you to show me will be your plan. 
+You will be asked to fill out two functions (`read_high_scores` and `write_high_scores`) in the fileio module and to add a small amount of code to the end of a function (`run_game_loop`) in the engine module.
 
-  * Your plan can be a diagram of steps, a set of steps written in bullet-points, even using semi-python notes.
-  * You should make this before you start editing the program.
-  * You should have also considered potential errors in your logic before you start editing the program.
+Before you do this, you should plan how to accomplish what you intend to do using comments.
 
-Try coming up with the solution by yourself. If you get stuck, you can check out the hints provided at the bottom of the instructions: a visualization of the series of steps that your program should complete.
+Then, you should sanity-check your plan by running multiple scenarios through your logic.
+
+Only once the plan works should you start coding. And once you start, you should always test that:
+
+  1) the code compiles, and
+  2) the work you did passes the tests
+
+...before moving on to another task.
 
 ## Your Tasks:
 
-For this homework you need to complete three tasks: 
+For this homework you need to complete three tasks:
 
-  1) Make the `get_words` function with input checking.
-  2) Make the `get_structured_list` function
-  3) Add DocStrings and comments to functions
+  1) update the `read_high_scores` function inside the `fileio_module.py` file.
+  2) update the `write_high_scores` function inside the `fileio_module.py` file.
+  3) update the last part of the `run_game_loop` function inside the `engine_module.py` file.
+
 
 Before we explain the tasks, pay careful attention to the following notes and tips.
 
@@ -86,181 +56,151 @@ Also, read ALL of these notes and instructions before you start your work.
 
 ### The Template we provide
 
-We provide a main that first calls the `get_words`, the `get_structured_list`, and then the `print_structured_list` function.
+Currently, the `fileio_module.py` module has two dummy functions that you need to fill out. Make sure to read the comments that we added in the template code.
 
-However, since it is tiresome to enter many input words every time you run the code, we have provided an alternative code block that can be used instead of the call `wlist = get_words()`:
-
-While you work on the `get_structured_list` and `print_structured_list` functions, you can comment out the line `wlist = get_words()`, and instead use this block of code:
-
-```python
-wlist = ["first", "second", "third", "one", "two", "three",
-"a", "word", "of", "short", "length", "in", "here", 
-"small", "is", "longer", "than", "big",
-"observe", "has", "seven", "letters",
-"eight", "is", "the", "absolute", "maximum",
- "in", "this", "language"]
+The function `run_game_loop` inside the `engine_module.py` already works, but it does not return a sorted dictionary. Your job is to add code at this point:
+```
+# Save updated scores
+  # ---------------
+  # first, sort all scores into high_scores_sorted
+  # TODO (replace the line below with your own work to sort the scores)
+  high_scores = high_scores
 ```
 
-However, **WHEN YOU ARE DONE, YOU MUST SUBMIT THE CODE WITH the hardcoded wlist commented and the line `wlist = get_words()` uncommented**.
+As the comment indicates, instead of keeping the dummy code `high_scores = high_scores`, you should sort the `high_scores` dictionary by decreasing value (from high to low).
 
-If you don't do this, you will lose points.
+### Expected results:
 
+If you correctly fill out the read and write functions, you should see the file `TTT_high_scores.txt` changing as you play the game.
 
+If you correctly sort the dictionary before returning it from the `run_game_loop` function, then the file `TTT_high_scores.txt` should maintain a proper high-to-low order despite changes i the scores.
 
-### Expected printout:
-
-So you understand what we are shooting for, an example run looks like this:
-
-```
-Give a word between 1 and 8 characters long: two words
-Error: You provided more than one word.
-Give a word between 1 and 8 characters long: wordtoolong
-Error: The size is wrong.
-Give a word between 1 and 8 characters long: all  
-Give a word between 1 and 8 characters long: valid
-Give a word between 1 and 8 characters long: words
-Give a word between 1 and 8 characters long: go
-Give a word between 1 and 8 characters long: into
-Give a word between 1 and 8 characters long: the
-Give a word between 1 and 8 characters long: input
-Give a word between 1 and 8 characters long: list
-Give a word between 1 and 8 characters long: but
-Give a word between 1 and 8 characters long: repeated
-Give a word between 1 and 8 characters long: words
-Give a word between 1 and 8 characters long: are
-Give a word between 1 and 8 characters long: not
-Give a word between 1 and 8 characters long: kept
-Give a word between 1 and 8 characters long: and
-Give a word between 1 and 8 characters long: the
-Give a word between 1 and 8 characters long: printed
-Give a word between 1 and 8 characters long: list
-Give a word between 1 and 8 characters long: is
-Give a word between 1 and 8 characters long: by
-Give a word between 1 and 8 characters long: length
-Give a word between 1 and 8 characters long: and
-Give a word between 1 and 8 characters long: in
-Give a word between 1 and 8 characters long: order
-Give a word between 1 and 8 characters long: 
-Input list: 
- ['all', 'valid', 'words', 'go', 'into', 'the', 'input', 'list', 'but', 'repeated', 
- 'words', 'are', 'not', 'kept', 'and', 'the', 'printed', 'list', 'is', 'by', 'length', 
- 'and', 'in', 'order', '']
-words of length 1: 
-    []
-words of length 2: 
-    ['by', 'go', 'in', 'is']
-words of length 3: 
-    ['all', 'and', 'are', 'but', 'not', 'the']
-words of length 4: 
-    ['into', 'kept', 'list']
-words of length 5: 
-    ['input', 'order', 'valid', 'words']
-words of length 6: 
-    ['length']
-words of length 7: 
-    ['printed']
-words of length 8: 
-    [repeated']
-The End
-```
-
-If you just run the program with the line `wlist = get_words()` commented, you get:
+A good game to try is a player-vs-player game between players "Pablo" and "Yak" where player "Pablo" wins. This should cause the file contents to go from this:
 
 ```
-Input list: 
- ['first', 'second', 'third', 'one', 'two', 'three', 'a', 'word', 'of', 'short','length', 
- 'in', 'here', 'small', 'is', 'longer', 'than', 'big', 'observe', 'has', 'seven', 'letters', 
- 'eight', 'is', 'the', 'absolute', 'maximum', 'in', 'this', 'language']
-words of length 1: 
-    ['a']
-words of length 2: 
-    ['in', 'is', 'of']
-words of length 3: 
-    ['big', 'has', 'one', 'the', 'two']
-words of length 4: 
-    ['here', 'than', 'this', 'word']
-words of length 5: 
-    ['eight', 'first', 'seven', 'short', 'small', 'third', 'three']
-words of length 6: 
-    ['length', 'longer', 'second']
-words of length 7: 
-    ['letters', 'maximum', 'observe']
-words of length 8: 
-    ['absolute', 'language']
-The End
+Mar, 7
+Yak, 2
+Pablo, 1
+Computer,-10
 ```
+
+to this:
+```
+Mar, 7
+Pablo, 2
+Yak, 1
+Computer,-10
+```
+
 
 ## Add Docstrings!
-Add a Docstring to every function to explain what they do.
-Examples can be seen in the TTT Version 3 Model program (see the class resources).
+
+Add a Docstring to the fileio_module functions you'll be updating
 
 # A Note on passing the tests
 
 Any tests are very strict with respect to the format of requested prompts and printouts so pay attention to exactly what is requested and replicate it as exactly as possible.
 
-## Using strings, characters, and loops with lists
+## Using strings, lists, dictionaries, and files
 
-  * In this homework, we'll be using nested loops to compare a character inside one word to another character inside a second word. remember that the comparison operator is `==`
-  * to obtain the length of a word (to help you with loop limits or to check word length) you can use the `len` function. For example : `len(word)` returns the length of the word.
-  * Check your notes for the different ways to use a for loop. In one way we use range to vary a iteration variable through a set of integers; In another way, we simply have the iteration variable take each of the values contained inside a list (this is the one you'll need). Check chapters 4.4.to 4.6 in our book: [How to Think like a Computer Scientist: Interactive Edition](https://runestone.academy/ns/books/published/smithcollege_thinkcspy_csc110-05_fall23/index.html)
 
-## Task 1: get_words
+## Task 1: read_high_scores
 
-The `get_words` function repeatedly asks for a single word (no spaces) from the user that has at least 1 character and no more than 8. If the word is correct, it is appended to a list, if it is not, an error message is printed and the request is made again; if the user enters nothing, the list is returned.
+These are the steps you need to complete for this function:
 
-### define the function
-
-For this problem, you need to define the function by yourself from scratch. 
-It needs no input parameters but it returns a list of strings.
-
-**Tip**: Try it by yourself first, but if you get stuck: see homework 4 and 5 as inspiration. However, this is slightly different in that you need to build up a list.
-
-The actions inside the while loop should be:
-
-  1. ask for a string with the prompt: `"Give a word between 1 and 8 characters long: "`
-  2. If the word has a space (" ") `in` the word, you should print the message `"Error: You provided more than one word."` and make sure the loop repeats by using `continue` to restart the loop. If it does not have a loop, go to the next check.
-  3. If the word has more than 8 characters, you should print the message `"Error: The size is wrong."` and make sure the loop repeats by using `continue` to restart the loop.
-  4. If the word has correct format, append it to a list.
-  5. If the word is 0 characters long, return the list.
-
-Note that the empty word that the user enters to get out of this function should NOT be added to the list!
+ 1) open filename for reading
+ 2) use readlines to get file data into a list of strings
+ 3) make this list of strings into a dictionary (this will require a LOOP)
+ 4) and returns the dictionary
 
 ### Testing
 
-We provide three tests to see if the `get_words` function is correct.
+Try to play the game for a know player name. If the read function works, the terminal should show a printout of the player record.
 
-Note that the tests do not pass if you have not uncommented the line `wlist = get_words()`
+The pytests that apply here are those called:
+  * test_1_1_reads_data_into_dictionary_mar.py
+  * test_1_2_reads_data_into_dictionary_yak.py
+  * test_1_3_reads_data_into_dictionary_pablo.py
+  * test_1_4_reads_data_into_dictionary_computer.py
 
-## Task 2: get_structured_list
+## Task 2: write_high_scores
 
-The `get_structured_list` function gets a list of words as input and returns a list of sublists.
+These are the steps you need to complete for this function:
 
-### define the function
-
-For this problem, you need to define the function by yourself from scratch. 
-
-It needs, as input, the list created in the previous function. It will return a list of sublists, where the first sublist is the set of words with length 1, sorted alphabetically; the second sublist is the set of words with length 2, sorted alphabetically; and so on, until a length of 8. 
-
-Note that a list of sublists is just a list. It just happens to have, as elements, other lists.
-
-
-The actions inside the while loop should be:
-
-  1. prepare the list of sublists: It is a good idea to set up a list with 8 empty sublists inside of it. Let's call the big list the **structured list**
-  2. for each word in the input list, append it to the correct sublist of the structured list. Note that you should not append it if it is already inside the sublist.
-  3. once all words have been added, sort each sublist  alphabetically and return the structured list.
+1) open filename for writing
+2) make a list of strings for writing (this will require a LOOP)
+   1) you'll need the string functions: split and strip to clean the strings for use
+   1) you'll insert the names as keys and integer scores as values
+1) use writelines to write the list of strings to file
 
 ### Testing
 
-We provide several tests to see if the `get_structured_list` function is correct. 
+As mentioned above, a good game to try is a player-vs-player game between players "Pablo" and "Yak" where player "Pablo" wins. This should cause the file contents to go from this:
+
+```
+Mar, 7
+Yak, 2
+Pablo, 1
+Computer,-10
+```
+
+to this:
+```
+Mar, 7
+Yak, 1
+Pablo, 2
+Computer,-10
+```
+Note that here, the sorting has not been completed yet.
+
+The pytests that apply here are those called:
+
+  * test_2_1_writes_data_into_dictionary
 
 
+## Task 3: run_game_loop
+
+At the end of run_game_loop, the functions imply returns the modified dictionary. Instead of this, you should make sure that you first sort the dictionary and then you return it.
+
+To sort the dictionary, the steps are:
+
+  1) extract the items from the dictionary
+  2) convert the items into a list of tuples
+  3) sort the list of tuples in reverse and by using the `sort_by_score` function as the sorting function (key)
+  3) convert the list of tuples to a dictionary (using the `dict` function ) and overwrite the dictionary called high_scores
+  4) return the sorted dictionary
+
+### Testing
+
+As mentioned above, a good game to try is a player-vs-player game between players "Pablo" and "Yak" where player "Pablo" wins. This should cause the file contents to go from this:
+
+```
+Mar, 7
+Yak, 2
+Pablo, 1
+Computer,-10
+```
+
+to this:
+```
+Mar, 7
+Pablo, 2
+Yak, 1
+Computer,-10
+```
+
+Note that here, the file contents are sorted!
+
+The pytests that apply here are those called:
+
+  * test_3_1_sorts_dictionary_after_game
+ 
 
 ## Your usual issues:
 
   * Remember that indentation matters everywhere!
   * Remember that a local variable cannot be seen inside a different function unless you return it
-  * READ the instructionns carefully and ask me over slack if something is unclear
+  * READ the instructions carefully and ask me over slack if something is unclear
 
 ## STEPS TO SOLVE THE HOMEWORK
 
@@ -290,14 +230,3 @@ The submission:
 The program:
 
   * Passes all tests
-
-To pass all tests:
-
-* prints the error message for words that are too short
-* prints the error message for more than one word
-* after a word-with-spaces error, it should not add a word and retry 
-* after a word-too-short error, it should not add a word and retry 
-* after an empty word, it should not add a word and return 
-* prints out the input list after all valid words were added and the user pressed return without indicating a word (empty word)
-* the structured list is constructed with words by size and in alphabetical order (several tests)
-* the structured list does not contain repeated words

@@ -1,0 +1,7 @@
+# macOS system files
+.DS_Store
+
+# pytest files
+.pytest_cache/
+__pycache__/
+*.py[cod]
