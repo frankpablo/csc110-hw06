@@ -11,9 +11,9 @@ from unittest.mock import patch
 player_info = [("PlayerA", ["PlayerA", 4]), ("PlayerB", ["PlayerB", 3])]
 high_scores = {}
 high_scores["PlayerA"] = 4
-# high_scores["PlayerB"] = 3
-# high_scores["PlayerC"] = 2
-# high_scores["PlayerD"] = 1
+high_scores["PlayerB"] = 3
+high_scores["PlayerC"] = 2
+high_scores["PlayerD"] = 1
 
 
 # Part 1
